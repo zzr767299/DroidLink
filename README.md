@@ -2,6 +2,16 @@
 
 DroidLink 支持 Windows 与安卓之间的局域网文件传输。管理手机、安装 APK 和浏览手机存储时另用 ADB。
 
+## Windows 界面预览
+
+点击截图可查看大图。配对信息、设备标识和本机路径已遮盖。
+
+| 首页概览 | 设备管理 |
+| :---: | :---: |
+| [![首页概览](docs/screenshots/windows/overview.png)](docs/screenshots/windows/overview.png) | [![设备管理](docs/screenshots/windows/devices.png)](docs/screenshots/windows/devices.png) |
+| **无线连接** | **APK 安装** |
+| [![无线连接](docs/screenshots/windows/wireless.png)](docs/screenshots/windows/wireless.png) | [![APK 安装](docs/screenshots/windows/apk-install.png)](docs/screenshots/windows/apk-install.png) |
+
 ## 免调试传文件
 
 1. 在同一可信局域网内，打开 Windows 1.2.0 和安卓 0.3.0。已有有效配对记录可直接重连。使用本次发布包时先退出旧版，再启动 `dist\DroidLink-1.2.0-win-x64\DroidLink.exe`。
