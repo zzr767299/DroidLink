@@ -1,0 +1,17 @@
+<DrawingImage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <DrawingImage.Drawing>
+    <DrawingGroup>
+      <GeometryDrawing Geometry="M 64,4 H 192 C 232,4 252,24 252,64 V 192 C 252,232 232,252 192,252 H 64 C 24,252 4,232 4,192 V 64 C 4,24 24,4 64,4 Z">
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint="0.12,0" EndPoint="0.86,1">
+            <GradientStop Color="#108EF9" Offset="0"/>
+            <GradientStop Color="#1654E5" Offset="0.54"/>
+            <GradientStop Color="#3025B8" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#FFFFFF" Geometry="M 69,48 H 134 A 80,80 0 1 1 134,208 H 69 Q 56,208 56,195 V 174 H 134 A 46,46 0 1 0 134,82 H 56 V 61 Q 56,48 69,48 Z"/>
+      <GeometryDrawing Brush="#64FFE0" Geometry="M 47,113 H 110 V 96 Q 110,89 116,93 L 156,123 Q 162,128 156,133 L 116,163 Q 110,167 110,160 V 143 H 47 A 15,15 0 0 1 47,113 Z"/>
+    </DrawingGroup>
+  </DrawingImage.Drawing>
+</DrawingImage>

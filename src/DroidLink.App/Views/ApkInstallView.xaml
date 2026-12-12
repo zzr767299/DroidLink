@@ -1,0 +1,403 @@
+<UserControl x:Class="DroidLink.App.Views.ApkInstallView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DroidLink.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="30,24,30,32">
+            <controls:PageHeader Title="APK 安装"
+                                 Subtitle="选择本地 APK，通过 adb install 安装到当前 Android 设备；安装结果会真实记录。">
+                <controls:PageHeader.Actions>
+                    <Border Background="#FF0C1625"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="12,7"
+                            ToolTip="{Binding TargetDeviceText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource TextMutedBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Monitor.HasOnlineDevices}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding TargetDeviceText}"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="8,0,0,0"
+                                       MaxWidth="280"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="22">
+                    <StackPanel>
+                        <Grid Height="238"
+                              AllowDrop="True"
+                              DragOver="OnApkDragOver"
+                              Drop="OnApkDrop"
+                              Background="Transparent">
+                            <Rectangle RadiusX="14"
+                                       RadiusY="14"
+                                       Stroke="#FF2A3C5A"
+                                       StrokeThickness="1"
+                                       StrokeDashArray="5 4"
+                                       Fill="#40091221" />
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Width="54"
+                                        Height="54"
+                                        CornerRadius="16"
+                                        Background="{StaticResource AccentTintBrush}"
+                                        HorizontalAlignment="Center">
+                                    <TextBlock Text="&#xE896;"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="23"
+                                               Foreground="{StaticResource AccentSoftBrush}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="拖放 APK 到此处"
+                                           Style="{StaticResource H3TextStyle}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,14,0,0" />
+                                <TextBlock Text="或从电脑中选择安装包文件"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,5,0,0" />
+                                <Button Style="{StaticResource SecondaryButtonStyle}"
+                                        Content="选择 APK 文件"
+                                        Command="{Binding BrowseApkCommand}"
+                                        Margin="0,14,0,0"
+                                        HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Background="{StaticResource CardAltBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="14"
+                                Margin="0,14,0,0"
+                                Visibility="{Binding HasSelectedApk, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Width="40"
+                                        Height="40"
+                                        CornerRadius="11"
+                                        Background="{StaticResource InfoTintBrush}">
+                                    <TextBlock Text="&#xE7B8;"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="17"
+                                               Foreground="{StaticResource InfoBrush}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1"
+                                            Margin="12,0,10,0"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedApkName}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding SelectedApkPath}"
+                                               Style="{StaticResource MonoTextStyle}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding SelectedApkPath}"
+                                               Margin="0,3,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedApkSize}"
+                                               Style="{StaticResource CaptionTextStyle}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0" />
+                                    <Button Style="{StaticResource GhostButtonStyle}"
+                                            Command="{Binding ClearSelectionCommand}"
+                                            Padding="6,4"
+                                            ToolTip="移除已选择的文件">
+                                        <TextBlock Text="&#xE711;"
+                                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource TextMutedBrush}" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="安装选项"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   Margin="0,20,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox Style="{StaticResource AppCheckBoxStyle}"
+                                      Content="覆盖安装 (-r)"
+                                      IsChecked="{Binding ReplaceExisting}"
+                                      IsEnabled="{Binding IsIdle}"
+                                      Margin="0,0,24,0" />
+                            <CheckBox Style="{StaticResource AppCheckBoxStyle}"
+                                      Content="允许降级 (-d)"
+                                      IsChecked="{Binding AllowDowngrade}"
+                                      IsEnabled="{Binding IsIdle}"
+                                      Margin="0,0,24,0" />
+                            <CheckBox Style="{StaticResource AppCheckBoxStyle}"
+                                      Content="授予运行时权限 (-g)"
+                                      IsChecked="{Binding GrantRuntimePermissions}"
+                                      IsEnabled="{Binding IsIdle}" />
+                        </StackPanel>
+
+                        <Border Style="{StaticResource DividerStyle}" Margin="0,20,0,16" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{Binding InstallCommand}"
+                                    IsEnabled="{Binding CanInstall}"
+                                    AutomationProperties.Name="安装到设备"
+                                    HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="&#xE896;"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding InstallButtonText}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Margin="8,0,0,0" />
+                                </StackPanel>
+                            </Button>
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Content="取消"
+                                    Command="{Binding CancelInstallCommand}"
+                                    Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}"
+                                    Margin="10,0,0,0" />
+                        </Grid>
+
+                        <Grid Margin="0,12,0,0"
+                              Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ProgressBar Style="{StaticResource AppProgressBarStyle}"
+                                         Value="{Binding InstallProgress}"
+                                         IsIndeterminate="{Binding IsProgressIndeterminate}"
+                                         Maximum="100"
+                                         VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding InstallProgressText}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0" />
+                        </Grid>
+
+                        <TextBlock Text="安装过程中请保持设备解锁并维持连接。"
+                                   Style="{StaticResource CaptionTextStyle}"
+                                   Margin="0,9,0,0"
+                                   TextWrapping="Wrap" />
+
+                        <controls:StatusBanner Margin="0,14,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="2">
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="安装记录" Style="{StaticResource H3TextStyle}" />
+                            <TextBlock Text="最近 50 条真实安装结果"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       Margin="0,5,0,0" />
+
+                            <ListBox ItemsSource="{Binding History}"
+                                     Style="{StaticResource PlainListBoxStyle}"
+                                     MaxHeight="360"
+                                     Margin="0,12,0,0"
+                                     Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource CardAltBrush}"
+                                                BorderBrush="{StaticResource DividerBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="10"
+                                                Padding="12"
+                                                Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Border Width="30" Height="30" CornerRadius="9" VerticalAlignment="Top">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="{StaticResource DangerTintBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Success}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                               FontSize="13"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value="&#xE711;" />
+                                                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Success}" Value="True">
+                                                                        <Setter Property="Text" Value="&#xE73E;" />
+                                                                        <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+
+                                                <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                                                    <TextBlock Text="{Binding FileName}"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextPrimaryBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Message}"
+                                                               Style="{StaticResource CaptionTextStyle}"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,3,0,0" />
+                                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                        <TextBlock Text="{Binding DeviceName}"
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                        <TextBlock Text=" · "
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                        <TextBlock Text="{Binding Timestamp, Converter={StaticResource RelativeTime}}"
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <TextBlock Grid.Column="2"
+                                                           VerticalAlignment="Top"
+                                                           FontSize="10.5">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="失败" />
+                                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Success}" Value="True">
+                                                                    <Setter Property="Text" Value="成功" />
+                                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <StackPanel Margin="0,16,0,0"
+                                        Visibility="{Binding HasHistory, Converter={StaticResource InverseBoolToVis}}">
+                                <TextBlock Text="暂无安装记录"
+                                           Style="{StaticResource BodyTextStyle}"
+                                           Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Text="完成一次真实安装后，结果会保存在本地配置目录。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,4,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,14,0,0" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="安装提示" Style="{StaticResource H3TextStyle}" />
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="部分厂商需要在开发者选项中额外开启“USB 安装应用”。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="签名不一致时可先卸载旧版本，或勾选“覆盖安装”尝试升级。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="详细错误会写入“操作日志”，同时保存到 Serilog 日志文件。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

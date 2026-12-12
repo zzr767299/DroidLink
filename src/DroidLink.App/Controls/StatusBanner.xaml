@@ -1,0 +1,41 @@
+<UserControl x:Class="DroidLink.App.Controls.StatusBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}">
+    <Border CornerRadius="9"
+            Padding="12,9"
+            BorderThickness="1">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                <Setter Property="BorderBrush" Value="#4034D399" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding StatusIsFailure}" Value="True">
+                        <Setter Property="Background" Value="{StaticResource DangerTintBrush}" />
+                        <Setter Property="BorderBrush" Value="#40F87171" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <StackPanel Orientation="Horizontal">
+            <Ellipse Width="7" Height="7" VerticalAlignment="Center">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                        <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusIsFailure}" Value="True">
+                                <Setter Property="Fill" Value="{StaticResource DangerBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+            <TextBlock Text="{Binding StatusMessage}"
+                       FontSize="12.5"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="9,0,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

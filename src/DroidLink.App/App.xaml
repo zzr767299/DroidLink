@@ -1,0 +1,51 @@
+<Application x:Class="DroidLink.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DroidLink.App.ViewModels"
+             xmlns:views="clr-namespace:DroidLink.App.Views"
+             xmlns:conv="clr-namespace:DroidLink.App.Converters"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
+            <conv:DeviceStateToTextConverter x:Key="StateText" />
+            <conv:DeviceStateToBrushConverter x:Key="StateBrush" />
+            <conv:ConnectionTypeToTextConverter x:Key="ConnectionTypeText" />
+            <conv:FileSizeConverter x:Key="FileSize" />
+            <conv:RelativeTimeConverter x:Key="RelativeTime" />
+            <conv:LogLevelToTextConverter x:Key="LogLevelText" />
+            <conv:LogLevelToBrushConverter x:Key="LogLevelBrush" />
+            <conv:TransferDirectionToTextConverter x:Key="TransferDirectionText" />
+
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomeView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DevicesViewModel}">
+                <views:DevicesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:WirelessViewModel}">
+                <views:WirelessView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ApkInstallViewModel}">
+                <views:ApkInstallView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:FileTransferViewModel}">
+                <views:FileTransferView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PhotosViewModel}">
+                <views:PhotosView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LogsViewModel}">
+                <views:LogsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

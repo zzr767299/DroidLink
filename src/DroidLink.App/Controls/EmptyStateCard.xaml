@@ -1,0 +1,46 @@
+<UserControl x:Class="DroidLink.App.Controls.EmptyStateCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                MaxWidth="460"
+                Margin="20,18">
+        <Border Width="58"
+                Height="58"
+                CornerRadius="18"
+                Background="{StaticResource AccentTintBrush}"
+                HorizontalAlignment="Center">
+            <TextBlock Text="{Binding IconGlyph, ElementName=Root}"
+                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                       FontSize="24"
+                       Foreground="{StaticResource AccentSoftBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+
+        <TextBlock Text="{Binding Title, ElementName=Root}"
+                   Style="{StaticResource H3TextStyle}"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   Margin="0,16,0,0" />
+
+        <TextBlock Text="{Binding Description, ElementName=Root}"
+                   Style="{StaticResource CaptionTextStyle}"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   LineHeight="19"
+                   Margin="0,7,0,0" />
+
+        <Border Background="{StaticResource WarningTintBrush}"
+                CornerRadius="6"
+                Padding="9,4"
+                Margin="0,15,0,0"
+                HorizontalAlignment="Center">
+            <TextBlock Text="{Binding BadgeText, ElementName=Root}"
+                       FontSize="10.5"
+                       Foreground="{StaticResource WarningBrush}" />
+        </Border>
+    </StackPanel>
+</UserControl>

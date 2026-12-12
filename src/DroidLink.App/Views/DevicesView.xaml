@@ -1,0 +1,482 @@
+<UserControl x:Class="DroidLink.App.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DroidLink.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="30,24,30,32">
+            <controls:PageHeader Title="设备管理"
+                                 Subtitle="查看 ADB 发现的真实设备，选择当前操作目标，或断开无线设备。">
+                <controls:PageHeader.Actions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding RefreshCommand}"
+                                Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72C;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="刷新设备"
+                                           FontSize="12.5"
+                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                           Margin="7,0,0,0" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource GhostButtonStyle}"
+                                Command="{Binding OpenWirelessCommand}"
+                                Content="无线连接设置" />
+                    </StackPanel>
+                </controls:PageHeader.Actions>
+            </controls:PageHeader>
+
+            <controls:StatusBanner Margin="0,0,0,16" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="已连接的设备" Style="{StaticResource H3TextStyle}" />
+                                    <Border Background="{StaticResource AccentTintBrush}"
+                                            CornerRadius="20"
+                                            Padding="8,2"
+                                            Margin="9,0,0,0"
+                                            VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Monitor.DeviceCount}"
+                                                       FontSize="10.5"
+                                                       Foreground="{StaticResource AccentSoftBrush}" />
+                                            <TextBlock Text=" 台"
+                                                       FontSize="10.5"
+                                                       Foreground="{StaticResource AccentSoftBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="点击设备行可将其设为当前操作目标"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Margin="0,5,0,0" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Monitor.StatusText}"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,14,0,0">
+                            <ListBox ItemsSource="{Binding Monitor.Devices}"
+                                     SelectedItem="{Binding Monitor.CurrentDevice, Mode=TwoWay}"
+                                     Style="{StaticResource PlainListBoxStyle}"
+                                     MaxHeight="320"
+                                     Visibility="{Binding Monitor.HasDevices, Converter={StaticResource BoolToVis}}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource CardAltBrush}"
+                                                BorderBrush="{StaticResource DividerBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="12"
+                                                Padding="14,12"
+                                                Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <Border Width="44"
+                                                        Height="44"
+                                                        CornerRadius="13"
+                                                        Background="{StaticResource AccentTintBrush}">
+                                                    <TextBlock Text="&#xE8EA;"
+                                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                               FontSize="19"
+                                                               Foreground="{StaticResource AccentSoftBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Border>
+
+                                                <StackPanel Grid.Column="1"
+                                                            Margin="13,0,12,0"
+                                                            VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding DisplayName}"
+                                                               FontSize="13.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                        <TextBlock Text="{Binding Serial}"
+                                                                   Style="{StaticResource MonoTextStyle}" />
+                                                        <TextBlock Text=" · "
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                        <TextBlock Text="{Binding ConnectionType, Converter={StaticResource ConnectionTypeText}}"
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                        <TextBlock Text=" · "
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                        <TextBlock Text="{Binding Product}"
+                                                                   Style="{StaticResource CaptionTextStyle}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                    <controls:DeviceStateBadge HorizontalAlignment="Right"
+                                                                               Margin="0,0,0,7" />
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                                                Padding="10,6"
+                                                                FontSize="11.5"
+                                                                Content="安装 APK"
+                                                                Command="{Binding DataContext.InstallForDeviceCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                                CommandParameter="{Binding}" />
+                                                        <Button Style="{StaticResource GhostButtonStyle}"
+                                                                Padding="9,6"
+                                                                FontSize="11.5"
+                                                                Content="断开"
+                                                                Margin="6,0,0,0"
+                                                                Visibility="{Binding IsWireless, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.DisconnectCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                                CommandParameter="{Binding}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <controls:EmptyStateCard Visibility="{Binding Monitor.HasDevices, Converter={StaticResource InverseBoolToVis}}"
+                                                     IconGlyph="&#xE8EA;"
+                                                     Title="尚未检测到 Android 设备"
+                                                     Description="使用 USB 数据线连接手机并开启 USB 调试，或在“无线连接”中通过 IP 地址连接。设备列表只显示真实 ADB 结果。"
+                                                     BadgeText="演示状态 · 当前没有真实设备" />
+                        </Grid>
+
+                        <Border Grid.Row="2"
+                                Background="{StaticResource CardAltBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="16"
+                                Margin="0,12,0,0"
+                                Visibility="{Binding Monitor.HasCurrentDevice, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="当前设备"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <controls:DeviceStateBadge DataContext="{Binding Monitor.CurrentDevice}"
+                                                                   Margin="10,0,0,0" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Monitor.CurrentDevice.Serial}"
+                                               Style="{StaticResource MonoTextStyle}"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+
+                                <Grid Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <TextBlock Text="连接方式" Style="{StaticResource CaptionTextStyle}" />
+                                        <TextBlock Text="{Binding Monitor.CurrentDevice.ConnectionType, Converter={StaticResource ConnectionTypeText}}"
+                                                   FontSize="12.5"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="产品代号" Style="{StaticResource CaptionTextStyle}" />
+                                        <TextBlock Text="{Binding Monitor.CurrentDevice.Product}"
+                                                   Style="{StaticResource MonoTextStyle}"
+                                                   Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="ADB 通道" Style="{StaticResource CaptionTextStyle}" />
+                                        <TextBlock Text="{Binding Monitor.CurrentDevice.TransportId}"
+                                                   Style="{StaticResource MonoTextStyle}"
+                                                   Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                                            Content="安装 APK"
+                                            Command="{Binding InstallForCurrentCommand}"
+                                            Padding="12,7"
+                                            FontSize="11.5" />
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="文件传输"
+                                            Command="{Binding OpenTransferCommand}"
+                                            Margin="8,0,0,0"
+                                            Padding="11,7"
+                                            FontSize="11.5" />
+                                    <Button Style="{StaticResource GhostButtonStyle}"
+                                            Content="读取照片"
+                                            Command="{Binding OpenPhotosCommand}"
+                                            Margin="6,0,0,0"
+                                            Padding="10,7"
+                                            FontSize="11.5" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="3"
+                                Background="{StaticResource WarningTintBrush}"
+                                CornerRadius="9"
+                                Padding="11,8"
+                                Margin="0,12,0,0"
+                                Visibility="{Binding Monitor.HasUnauthorizedDevices, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7BA;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource WarningBrush}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="设备显示“待授权”时，请在手机屏幕上确认本机 USB 调试授权。"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource WarningBrush}"
+                                           Margin="8,0,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="2" Grid.Row="0">
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="18">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="ADB 环境" Style="{StaticResource H3TextStyle}" />
+                                <TextBlock Text="{Binding Monitor.AdbStateText}"
+                                           HorizontalAlignment="Right"
+                                           FontSize="12"
+                                           FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Monitor.IsAdbAvailable}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="版本" Style="{StaticResource CaptionTextStyle}" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Monitor.AdbVersionText}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,0,0,8" />
+
+                                <TextBlock Grid.Row="1" Text="路径" Style="{StaticResource CaptionTextStyle}" />
+                                <TextBlock Grid.Row="1"
+                                           Grid.Column="1"
+                                           Text="{Binding Monitor.AdbPathText}"
+                                           Style="{StaticResource MonoTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,8" />
+
+                                <TextBlock Grid.Row="2" Text="最近刷新" Style="{StaticResource CaptionTextStyle}" />
+                                <TextBlock Grid.Row="2"
+                                           Grid.Column="1"
+                                           Text="{Binding Monitor.LastRefreshedAt, Converter={StaticResource RelativeTime}}"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           Foreground="{StaticResource TextSecondaryBrush}" />
+                            </Grid>
+
+                            <Border Background="{StaticResource WarningTintBrush}"
+                                    CornerRadius="8"
+                                    Padding="10,8"
+                                    Margin="0,12,0,0"
+                                    Visibility="{Binding Monitor.IsAdbAvailable, Converter={StaticResource InverseBoolToVis}}">
+                                <TextBlock Text="{Binding Monitor.AdbMessageText}"
+                                           FontSize="11"
+                                           Foreground="{StaticResource WarningBrush}"
+                                           TextWrapping="Wrap"
+                                           LineHeight="17" />
+                            </Border>
+
+                            <TextBlock Text="ADB 可用于设备发现、APK 安装与文件传输。"
+                                       Style="{StaticResource CaptionTextStyle}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,12,0,0"
+                                       Visibility="{Binding Monitor.IsAdbAvailable, Converter={StaticResource BoolToVis}}" />
+
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                <Button Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding RefreshCommand}"
+                                        Content="重新检测"
+                                        Padding="12,7"
+                                        FontSize="11.5" />
+                                <Button Style="{StaticResource GhostButtonStyle}"
+                                        Command="{Binding RestartAdbCommand}"
+                                        Content="重启服务"
+                                        Margin="6,0,0,0"
+                                        Padding="9,7"
+                                        FontSize="11.5" />
+                                <Button Style="{StaticResource GhostButtonStyle}"
+                                        Command="{Binding OpenSettingsCommand}"
+                                        Content="前往设置"
+                                        Margin="6,0,0,0"
+                                        Padding="9,7"
+                                        FontSize="11.5" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,14,0,0" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="调试提示" Style="{StaticResource H3TextStyle}" />
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="首次连接时需要在手机上确认 RSA 调试授权。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="USB 识别异常时，可更换数据线或重启 adb 服务。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE946;"
+                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="12"
+                                           Foreground="{StaticResource InfoBrush}"
+                                           VerticalAlignment="Top"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Grid.Column="1"
+                                           Text="无线调试需要手机与电脑处于同一局域网。"
+                                           Style="{StaticResource CaptionTextStyle}"
+                                           TextWrapping="Wrap"
+                                           Margin="9,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border Grid.Column="0"
+                        Grid.ColumnSpan="3"
+                        Grid.Row="1"
+                        Style="{StaticResource CardBorderStyle}"
+                        Padding="20"
+                        Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="连接指南" Style="{StaticResource H3TextStyle}" />
+                        <TextBlock Text="USB 有线连接与无线调试的完整步骤"
+                                   Style="{StaticResource CaptionTextStyle}"
+                                   Margin="0,5,0,0" />
+
+                        <UniformGrid Columns="4" Margin="0,16,0,0">
+                            <StackPanel Margin="0,0,18,0">
+                                <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource AccentTintBrush}" HorizontalAlignment="Left">
+                                    <TextBlock Text="1" FontSize="10" Foreground="{StaticResource AccentSoftBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="开启 USB 调试" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,9,0,0" />
+                                <TextBlock Text="手机进入“开发者选项”，开启“USB 调试”。" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,18,0">
+                                <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource AccentTintBrush}" HorizontalAlignment="Left">
+                                    <TextBlock Text="2" FontSize="10" Foreground="{StaticResource AccentSoftBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="连接并授权" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,9,0,0" />
+                                <TextBlock Text="使用数据线连接，并在手机屏幕上确认授权。" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,18,0">
+                                <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource PurpleTintBrush}" HorizontalAlignment="Left">
+                                    <TextBlock Text="3" FontSize="10" Foreground="{StaticResource PurpleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="无线配对" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,9,0,0" />
+                                <TextBlock Text="在“无线调试”中使用配对码与端口完成配对。" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource PurpleTintBrush}" HorizontalAlignment="Left">
+                                    <TextBlock Text="4" FontSize="10" Foreground="{StaticResource PurpleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="建立连接" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,9,0,0" />
+                                <TextBlock Text="回到无线连接页填写 IP 与端口完成连接。" Style="{StaticResource CaptionTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,25 @@
+<UserControl x:Class="DroidLink.App.Controls.PageHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <Grid Margin="0,0,0,20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding Title, ElementName=Root}"
+                       Style="{StaticResource H1TextStyle}" />
+            <TextBlock Text="{Binding Subtitle, ElementName=Root}"
+                       Style="{StaticResource SubtitleTextStyle}"
+                       Margin="0,6,0,0"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ContentPresenter Grid.Column="1"
+                          Content="{Binding Actions, ElementName=Root}"
+                          VerticalAlignment="Center"
+                          Margin="20,0,0,0" />
+    </Grid>
+</UserControl>

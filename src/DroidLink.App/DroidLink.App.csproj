@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DroidLink</AssemblyName>
+    <RootNamespace>DroidLink.App</RootNamespace>
+    <Product>DroidLink</Product>
+    <ApplicationIcon>Assets\DroidLink.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\DroidLink.ico" />
+    <Page Remove="Assets\DroidLink.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DroidLink.Core\DroidLink.Core.csproj" />
+    <ProjectReference Include="..\DroidLink.Infrastructure\DroidLink.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
